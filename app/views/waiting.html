@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Ludo Lobby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/style/waiting.css">
+  <link rel="icon" type="image/png" href="/images/favicon/favicon-32x32.png">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src='/socket.io/socket.io.js'></script>
+</head>
+<body>
+  <main class="lobby">
+    <div class="lobby-header">
+      <h1 class="lobby-title">🎲 LUDO</h1>
+      <p class="lobby-sub">Game Lobby</p>
+    </div>
+
+    <div class="room-card">
+      <div class="room-label">ROOM CODE</div>
+      <div class="room-code-row">
+        <span id="roomCodeDisplay">------</span>
+        <button class="copy-btn" id="copyBtn" title="Copy invite link">📋</button>
+      </div>
+      <div class="room-status" id="waitLine">Connecting...</div>
+    </div>
+
+    <div class="players-section">
+      <div class="players-label">PLAYERS <span id="countBadge">0/4</span></div>
+      <div class="player-slots" id="playerSlots">
+        <div class="player-slot empty" data-idx="0"><span class="slot-icon">🟢</span><span class="slot-name">Waiting...</span></div>
+        <div class="player-slot empty" data-idx="1"><span class="slot-icon">🔴</span><span class="slot-name">Waiting...</span></div>
+        <div class="player-slot empty" data-idx="2"><span class="slot-icon">🔵</span><span class="slot-name">Waiting...</span></div>
+        <div class="player-slot empty" data-idx="3"><span class="slot-icon">🟡</span><span class="slot-name">Waiting...</span></div>
+      </div>
+    </div>
+
+    <div class="action-area">
+      <button id="startBtn" class="btn-start" disabled>START GAME</button>
+      <button id="aiBtn" class="btn-ai" style="display:none">🤖 Play vs AI</button>
+    </div>
+    <p class="host-hint" id="hostHint" style="display:none">You are the host — start whenever ready!</p>
+  </main>
+
+  <script src="/js/waiting.js"></script>
+</body>
+</html>

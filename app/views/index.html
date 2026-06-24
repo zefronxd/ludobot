@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>LUDO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/style/index.css">
+    <link rel="icon" type="image/png" href="/images/favicon/favicon-32x32.png">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeBtn">&times;</span>
+            <h2 class="modal-title">PLAY LUDO</h2>
+            <form autocomplete="off" name="TheForm" action="/" method="POST">
+                <div class="mode-btns">
+                    <label class="mode-btn" id="label-create">
+                        <input type="radio" name="action_to_do" id="CREATE" value="create" onclick="ShowHideDiv()">
+                        <span>🏠 CREATE ROOM</span>
+                    </label>
+                    <label class="mode-btn" id="label-join">
+                        <input type="radio" name="action_to_do" id="JOIN" value="join" onclick="ShowHideDiv()">
+                        <span>🔗 JOIN ROOM</span>
+                    </label>
+                </div>
+                <div id="room_code" style="display:none">
+                    <input type="text" name="roomcode" id="roomcodeID" placeholder="Room Code (6 chars)" maxlength="6" pattern="[A-Za-z0-9]{6}" autocomplete="off">
+                </div>
+                <button type="submit" class="btn-play">PLAY!</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="logo-section">
+            <div class="dice-icon">🎲</div>
+            <h1 class="game-title">LUDO</h1>
+            <p class="tagline">Multiplayer · Real-time · Telegram</p>
+        </div>
+        <div class="piece-grid">
+            <div class="piece green"></div>
+            <div class="piece red"></div>
+            <div class="piece blue"></div>
+            <div class="piece yellow"></div>
+        </div>
+        <button type="button" class="btn-play big" onclick="register()">🎮 PLAY NOW</button>
+        <p class="hint-text">Play with friends or challenge the AI!</p>
+    </div>
+
+    <script src="/js/index.js"></script>
+    <script>
+        if (window.Telegram?.WebApp) {
+            window.Telegram.WebApp.ready();
+            window.Telegram.WebApp.expand();
+            try {
+                window.Telegram.WebApp.MainButton.setText('🎮 PLAY NOW');
+                window.Telegram.WebApp.MainButton.show();
+                window.Telegram.WebApp.MainButton.onClick(function(){ register(); });
+            } catch(e) {}
+        }
+    </script>
+</body>
+</html>
